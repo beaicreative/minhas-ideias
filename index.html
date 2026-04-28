@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Minhas Ideias">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>Minhas Ideias</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Minhas Ideias</h1>
+  </header>
+
+  <!-- TABLE HEADER -->
+  <div class="tbl-head">
+    <span>Categoria</span>
+    <span>Título</span>
+    <span>Opções</span>
+  </div>
+
+  <!-- LIST -->
+  <div id="list"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <button id="btn-novo" onclick="openSheet(null)">+ Novo</button>
+  </footer>
+
+</div>
+
+<!-- SHEET: NOVO / EDIT -->
+<div class="overlay" id="sheet-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2 id="sheet-title">Nova Ideia</h2>
+
+    <!-- TYPE SELECTOR -->
+    <div class="type-options" id="type-options">
+      <div class="type-opt active" data-type="texto" onclick="selectType(this, 'texto')">
+        <div class="type-dot d-texto"></div>
+        <span>Texto</span>
+      </div>
+      <div class="type-opt" data-type="link" onclick="selectType(this, 'link')">
+        <div class="type-dot d-link"></div>
+        <span>Link</span>
+      </div>
+      <div class="type-opt" data-type="imagem" onclick="selectType(this, 'imagem')">
+        <div class="type-dot d-imagem"></div>
+        <span>Imagem</span>
+      </div>
+    </div>
+
+    <!-- DYNAMIC FIELDS -->
+    <div id="form-fields"></div>
+
+    <!-- ACTIONS -->
+    <div class="sheet-actions">
+      <button class="btn-cancel-sheet" onclick="closeSheet()">Cancelar</button>
+      <button class="btn-confirm" onclick="saveItem()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE PREVIEW -->
+<div class="img-preview-overlay" id="img-preview-overlay">
+  <div class="img-preview-box">
+    <img id="img-preview-img" src="" alt="preview">
+    <p class="img-preview-title" id="img-preview-title"></p>
+    <button class="btn-close-preview" onclick="document.getElementById('img-preview-overlay').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <p>Deseja excluir este item? Esta ação não pode ser desfeita.</p>
+    <div class="confirm-actions">
+      <button class="btn-keep" onclick="cancelDelete()">Cancelar</button>
+      <button class="btn-delete-confirm" onclick="confirmDelete()">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

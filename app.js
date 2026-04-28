@@ -1,5 +1,5 @@
 /* ── CONSTANTS ── */
-const MAX_TITLE = 30;
+const MAX_TITLE = 90;
 const STORAGE_KEY = 'minhas-ideias-items';
 
 /* ── STATE ── */
@@ -122,6 +122,18 @@ function openSheet(type, data = null) {
   uploadedImageData = null;
   editingId = data ? data.id : null;
 
+  const isEdit = !!data;
+  const typeOptions = document.getElementById('type-options');
+  const sheetTitle = document.getElementById('sheet-title');
+
+  if (isEdit) {
+    typeOptions.style.display = 'none';
+    sheetTitle.textContent = 'Editar Item';
+  } else {
+    typeOptions.style.display = 'flex';
+    sheetTitle.textContent = 'Nova Ideia';
+  }
+
   document.querySelectorAll('.type-opt').forEach(o => {
     o.classList.toggle('active', o.dataset.type === selectedType);
   });
@@ -201,7 +213,7 @@ function updateCharCount() {
   const count = document.getElementById('char-count');
   if (!input || !count) return;
   count.textContent = `${input.value.length}/${MAX_TITLE}`;
-  count.classList.toggle('warn', input.value.length >= MAX_TITLE - 5);
+  count.classList.toggle('warn', input.value.length >= MAX_TITLE - 10);
 }
 
 function syncBody() {}
